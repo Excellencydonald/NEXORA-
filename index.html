@@ -19,7 +19,7 @@
   <div id="app">
 
     <header class="topbar">
-      <a class="brand" href="#">
+      <a class="brand" href="./index.html">
         <img
           class="brand-icon"
           src="./assets/nexora-icon.png"
@@ -28,9 +28,10 @@
         <span>NEXORA</span>
       </a>
 
-      <button class="profile-button" id="profileButton" aria-label="Profile">
+      <a class="profile-button" id="profileButton"
+         href="./profile.html" aria-label="Profile">
         <span>G</span>
-      </button>
+      </a>
     </header>
 
     <main class="main-content">
@@ -90,6 +91,12 @@
             <small>Your personal space</small>
           </button>
 
+          <a class="feature-card" href="./settings.html">
+            <span>⚙</span>
+            <strong>Settings</strong>
+            <small>Manage your preferences</small>
+          </a>
+
         </div>
       </section>
 
@@ -105,11 +112,25 @@
     </main>
 
     <nav class="bottom-nav">
-      <button class="active" data-page="home">⌂<small>Home</small></button>
-      <button data-page="messages">◉<small>Messages</small></button>
-      <button data-page="ai">✧<small>AI</small></button>
-      <button data-page="discover">◎<small>Discover</small></button>
-      <button data-page="profile">◇<small>Profile</small></button>
+      <button class="active" data-page="home">
+        ⌂<small>Home</small>
+      </button>
+
+      <button data-page="messages">
+        ◉<small>Messages</small>
+      </button>
+
+      <button data-page="ai">
+        ✧<small>AI</small>
+      </button>
+
+      <button data-page="discover">
+        ◎<small>Discover</small>
+      </button>
+
+      <button data-page="profile">
+        ◇<small>Profile</small>
+      </button>
     </nav>
 
   </div>
