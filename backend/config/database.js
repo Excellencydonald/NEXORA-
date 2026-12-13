@@ -1,26 +1,34 @@
 
-const { createClient } = require("@supabase/supabase-js");
+const { Pool } = require("pg");
 
-let supabase = null;
+let pool = null;
 
 function getDatabase() {
-  if (supabase) return supabase;
-
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!url || !key) {
-    throw new Error("Database environment variables are missing.");
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not configured.");
   }
 
-  supabase = createClient(url, key, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false
-    }
-  });
+  if (!pool) {
+    pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: {
+        rejectUnauthorized: false
+      },
+      max: 5,
+      idleTimeoutMillis: 30000,
+      connectionTimeoutMillis: 10000
+    });
+  }
 
-  return supabase;
+  return pool;
 }
 
-module.exports = { getDatabase };
+async function query(text, params = []) {
+  const database = getDatabase();
+  return database.query(text, params);
+}
+
+module.exports = {
+  getDatabase,
+  query
+};
