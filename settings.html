@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="Manage your NEXORA account and application preferences.">
+  <title>NEXORA Settings</title>
+  <link rel="icon" href="assets/nexora-icon.png">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+  <header class="settings-header">
+    <a href="index.html" class="brand">
+      <img src="assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA <strong>SETTINGS</strong></span>
+    </a>
+
+    <a href="index.html" class="back-link">← Dashboard</a>
+  </header>
+
+  <main class="settings-container">
+
+    <section class="settings-heading">
+      <span class="eyebrow">CONTROL CENTRE</span>
+      <h1>Settings</h1>
+      <p>Manage your NEXORA experience and preferences.</p>
+    </section>
+
+    <div class="settings-grid">
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <span class="card-icon">◈</span>
+          <div>
+            <h2>Appearance</h2>
+            <p>Personalise how NEXORA looks.</p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Theme</h3>
+            <p>Choose your preferred appearance.</p>
+          </div>
+
+          <select id="themeSelect">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="system">System default</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <span class="card-icon">♢</span>
+          <div>
+            <h2>Notifications</h2>
+            <p>Control your notification preferences.</p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Push notifications</h3>
+            <p>Allow notifications from NEXORA.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="notificationsToggle">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Message notifications</h3>
+            <p>Receive alerts for new messages.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="messagesToggle" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <span class="card-icon">⌘</span>
+          <div>
+            <h2>Privacy</h2>
+            <p>Manage your privacy preferences.</p>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <h3>Private profile</h3>
+            <p>Keep your profile private by default.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="privateProfileToggle">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <span class="card-icon">⚿</span>
+          <div>
+            <h2>Account</h2>
+            <p>Manage your account access.</p>
+          </div>
+        </div>
+
+        <a href="profile.html" class="setting-link">
+          <span>
+            <strong>My Profile</strong>
+            <small>View and edit your profile.</small>
+          </span>
+          <span>→</span>
+        </a>
+
+        <a href="auth.html" class="setting-link">
+          <span>
+            <strong>Login and Security</strong>
+            <small>Access the account login interface.</small>
+          </span>
+          <span>→</span>
+        </a>
+      </section>
+
+      <section class="settings-card">
+        <div class="card-heading">
+          <span class="card-icon">ⓘ</span>
+          <div>
+            <h2>About NEXORA</h2>
+            <p>Information about the platform.</p>
+          </div>
+        </div>
+
+        <div class="about-info">
+          <div>
+            <span>Application</span>
+            <strong>NEXORA</strong>
+          </div>
+          <div>
+            <span>Version</span>
+            <strong>1.0.0</strong>
+          </div>
+          <div>
+            <span>Platform</span>
+            <strong>Web Application</strong>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="settings-actions">
+      <button id="saveSettingsButton">Save Preferences</button>
+      <button id="resetSettingsButton" class="reset-button">
+        Reset Preferences
+      </button>
+    </div>
+
+    <p id="settingsMessage" class="settings-message" role="status"></p>
+
+    <footer class="settings-footer">
+      NEXORA — Explore. Discover. Connect.
+    </footer>
+
+  </main>
+
+  <script src="settings.js"></script>
+</body>
+</html>
