@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Connect with people through NEXORA voice and video calls.">
+  <title>Calls | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="calls.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+
+    <a href="index.html" class="home-link">Home</a>
+  </header>
+
+  <main class="calls-container">
+
+    <section class="page-heading">
+      <span class="eyebrow">STAY CONNECTED</span>
+      <h1>NEXORA Calls</h1>
+      <p>Your communication space for voice and video conversations.</p>
+    </section>
+
+    <section class="call-actions">
+      <div class="action-heading">
+        <div>
+          <h2>Start a Conversation</h2>
+          <p>Choose how you want to connect.</p>
+        </div>
+      </div>
+
+      <div class="action-grid">
+
+        <button class="action-card" id="voiceCallButton">
+          <span class="action-icon voice-icon">☎</span>
+          <span class="action-title">Voice Call</span>
+          <span class="action-description">Start an audio conversation.</span>
+          <span class="action-arrow">→</span>
+        </button>
+
+        <button class="action-card" id="videoCallButton">
+          <span class="action-icon video-icon">▣</span>
+          <span class="action-title">Video Call</span>
+          <span class="action-description">Connect face to face.</span>
+          <span class="action-arrow">→</span>
+        </button>
+
+      </div>
+    </section>
+
+    <section class="call-history">
+
+      <div class="history-heading">
+        <div>
+          <h2>Recent Calls</h2>
+          <p>Your recent call activity.</p>
+        </div>
+
+        <button id="clearHistoryButton" class="clear-button">
+          Clear History
+        </button>
+      </div>
+
+      <div class="call-list" id="callList">
+
+        <article class="call-item">
+          <div class="contact-avatar avatar-one">JD</div>
+
+          <div class="call-details">
+            <h3>Jordan Davis</h3>
+            <p><span class="outgoing">↗</span> Outgoing voice call</p>
+          </div>
+
+          <div class="call-time">
+            <span>Today</span>
+            <small>10:30 AM</small>
+          </div>
+
+          <button class="call-again" data-contact="Jordan Davis" aria-label="Call Jordan Davis">
+            ☎
+          </button>
+        </article>
+
+        <article class="call-item">
+          <div class="contact-avatar avatar-two">AM</div>
+
+          <div class="call-details">
+            <h3>Alex Morgan</h3>
+            <p><span class="incoming">↙</span> Incoming video call</p>
+          </div>
+
+          <div class="call-time">
+            <span>Yesterday</span>
+            <small>4:15 PM</small>
+          </div>
+
+          <button class="call-again" data-contact="Alex Morgan" aria-label="Call Alex Morgan">
+            ☎
+          </button>
+        </article>
+
+        <article class="call-item">
+          <div class="contact-avatar avatar-three">TS</div>
+
+          <div class="call-details">
+            <h3>Taylor Smith</h3>
+            <p><span class="missed">↙</span> Missed voice call</p>
+          </div>
+
+          <div class="call-time">
+            <span>Yesterday</span>
+            <small>1:45 PM</small>
+          </div>
+
+          <button class="call-again" data-contact="Taylor Smith" aria-label="Call Taylor Smith">
+            ☎
+          </button>
+        </article>
+
+      </div>
+
+      <div class="empty-history" id="emptyHistory" hidden>
+        <span>☎</span>
+        <h3>No recent calls</h3>
+        <p>Your call history will appear here.</p>
+      </div>
+
+    </section>
+
+    <section class="call-notice">
+      <span>ℹ</span>
+      <p>
+        This is a frontend preview. Voice and video calls are not connected yet.
+        Real calls will require secure user connections and a real-time calling service.
+      </p>
+    </section>
+
+    <footer>
+      © 2026 NEXORA. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script src="calls.js"></script>
+</body>
+</html>
