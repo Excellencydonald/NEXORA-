@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Recover your NEXORA account securely.">
+  <title>Recover Account | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="recovery.css">
+</head>
+<body>
+
+  <main class="recovery-container">
+
+    <a class="brand" href="index.html">
+      <img src="./assets/nexora-icon.png" alt="NEXORA Logo">
+      <span>NEXORA</span>
+    </a>
+
+    <section class="recovery-card">
+
+      <div class="recovery-icon">🔐</div>
+
+      <h1>Recover Account</h1>
+      <p class="subtitle">
+        Restore access to your NEXORA account.
+      </p>
+
+      <form id="recoveryForm">
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="Enter your username"
+            minlength="3"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="question1">Security Question 1</label>
+          <select id="question1" required>
+            <option value="">Select your question</option>
+            <option>What was the name of your first school?</option>
+            <option>What was your childhood nickname?</option>
+            <option>What was your favourite childhood subject?</option>
+            <option>What was the name of your first pet?</option>
+            <option>What is a memorable childhood place?</option>
+          </select>
+          <input id="answer1" type="text" placeholder="Your answer" required>
+        </div>
+
+        <div class="form-group">
+          <label for="question2">Security Question 2</label>
+          <select id="question2" required>
+            <option value="">Select your question</option>
+            <option>What was the name of your first school?</option>
+            <option>What was your childhood nickname?</option>
+            <option>What was your favourite childhood subject?</option>
+            <option>What was the name of your first pet?</option>
+            <option>What is a memorable childhood place?</option>
+          </select>
+          <input id="answer2" type="text" placeholder="Your answer" required>
+        </div>
+
+        <div class="form-group">
+          <label for="question3">Security Question 3</label>
+          <select id="question3" required>
+            <option value="">Select your question</option>
+            <option>What was the name of your first school?</option>
+            <option>What was your childhood nickname?</option>
+            <option>What was your favourite childhood subject?</option>
+            <option>What was the name of your first pet?</option>
+            <option>What is a memorable childhood place?</option>
+          </select>
+          <input id="answer3" type="text" placeholder="Your answer" required>
+        </div>
+
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            type="password"
+            id="newPassword"
+            placeholder="Create a new password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm New Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm your new password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <button type="submit" id="recoverButton">
+          Verify & Continue
+        </button>
+
+        <p id="recoveryMessage" role="status"></p>
+
+      </form>
+
+      <a class="back-link" href="auth.html">
+        ← Back to Login
+      </a>
+
+    </section>
+
+    <footer>
+      © 2026 NEXORA. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script src="recovery.js"></script>
+</body>
+</html>
