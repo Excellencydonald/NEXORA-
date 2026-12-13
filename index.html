@@ -4,32 +4,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08091B">
+  <meta name="theme-color" content="#08091b">
   <meta name="description" content="NEXORA — Beyond Messaging. Beyond Intelligence.">
-  <title>NEXORA</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="assets/nexora-icon.svg">
-</head>
-<body>
 
+  <title>NEXORA</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/nexora-icon.png">
+  <link rel="apple-touch-icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
   <div id="app">
+
     <header class="topbar">
       <a class="brand" href="#">
-        <span class="brand-icon">N</span>
+        <img
+          class="brand-icon"
+          src="./assets/nexora-icon.png"
+          alt="NEXORA Logo"
+        >
         <span>NEXORA</span>
       </a>
 
-      <button class="profile-button" id="profileButton">
+      <button class="profile-button" id="profileButton" aria-label="Profile">
         <span>G</span>
       </button>
     </header>
 
     <main class="main-content">
+
       <section class="welcome">
         <p class="eyebrow">YOUR DIGITAL WORLD</p>
-        <h1>Beyond Messaging.<br>
+
+        <h1>
+          Beyond Messaging.<br>
           <span>Beyond Intelligence.</span>
         </h1>
+
         <p class="subtitle">
           Connect, discover, communicate and experience AI
           in one powerful platform.
@@ -40,6 +53,7 @@
         <h2>Explore NEXORA</h2>
 
         <div class="feature-grid">
+
           <button class="feature-card" data-page="messages">
             <span>◉</span>
             <strong>Messages</strong>
@@ -75,6 +89,7 @@
             <strong>Profile</strong>
             <small>Your personal space</small>
           </button>
+
         </div>
       </section>
 
@@ -83,8 +98,10 @@
           <h2>Welcome to NEXORA</h2>
           <p>Your connected digital experience starts here.</p>
         </div>
+
         <span class="status-dot"></span>
       </section>
+
     </main>
 
     <nav class="bottom-nav">
@@ -94,8 +111,9 @@
       <button data-page="discover">◎<small>Discover</small></button>
       <button data-page="profile">◇<small>Profile</small></button>
     </nav>
+
   </div>
 
-  <script src="app.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
