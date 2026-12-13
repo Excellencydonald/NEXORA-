@@ -47,9 +47,7 @@ function setMode(mode) {
     ? "Create NEXORA Account"
     : "Login to NEXORA";
 
-  username.autocomplete = isSignup
-    ? "username"
-    : "username";
+  username.autocomplete = "username";
 
   password.autocomplete = isSignup
     ? "new-password"
@@ -119,20 +117,18 @@ authForm.addEventListener("submit", event => {
     }
 
     showMessage(
-      "Registration interface ready. Backend connection is required to create your account."
+      "Registration interface ready. Secure backend connection is required to create your account."
     );
 
   } else {
     showMessage(
-      "Login interface ready. Backend connection is required to authenticate your account."
+      "Login interface ready. Secure backend connection is required to authenticate your account."
     );
   }
 });
 
 forgotPassword.addEventListener("click", () => {
-  showMessage(
-    "Account recovery will be available after the secure backend is connected."
-  );
+  window.location.href = "recovery.html";
 });
 
 setMode("login");
