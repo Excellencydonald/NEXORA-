@@ -1,77 +1,34 @@
 
-const pages = {
-  home: {
-    title: "Welcome to NEXORA",
-    description: "Your connected digital experience starts here."
-  },
-  messages: {
-    title: "Messages",
-    description: "Your conversations will appear here."
-  },
-  discover: {
-    title: "Discover",
-    description: "Explore new people and communities."
-  },
-  ai: {
-    title: "NEXORA AI",
-    description: "Your intelligent assistant is coming soon."
-  },
-  calls: {
-    title: "Calls",
-    description: "Voice and video communication."
-  },
-  stories: {
-    title: "Stories",
-    description: "Discover and share moments."
-  },
-  profile: {
-    title: "Your Profile",
-    description: "Manage your NEXORA identity."
-  }
+const pageLinks = {
+  home: "./index.html",
+  messages: "./messages.html",
+  discover: "./discover.html",
+  ai: "./ai.html",
+  calls: "./calls.html",
+  stories: "./stories.html",
+  profile: "./profile.html"
 };
 
-const activityTitle = document.querySelector(".activity-panel h2");
-const activityDescription = document.querySelector(".activity-panel p");
-const navButtons = document.querySelectorAll(".bottom-nav button");
-const featureButtons = document.querySelectorAll(".feature-card");
-
 function navigateTo(page) {
-  const selectedPage = pages[page];
+  const destination = pageLinks[page];
 
-  if (!selectedPage) return;
+  if (!destination) return;
 
-  activityTitle.textContent = selectedPage.title;
-  activityDescription.textContent = selectedPage.description;
-
-  navButtons.forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.page === page
-    );
-  });
-
-  window.scrollTo({
-    top: document.querySelector(".activity-panel").offsetTop - 100,
-    behavior: "smooth"
-  });
+  window.location.href = destination;
 }
 
-navButtons.forEach(button => {
+// Bottom navigation
+document.querySelectorAll(".bottom-nav button").forEach(button => {
   button.addEventListener("click", () => {
     navigateTo(button.dataset.page);
   });
 });
 
-featureButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    navigateTo(button.dataset.page);
+// Dashboard feature cards
+document.querySelectorAll(".feature-card[data-page]").forEach(card => {
+  card.addEventListener("click", () => {
+    navigateTo(card.dataset.page);
   });
 });
 
-document
-  .getElementById("profileButton")
-  .addEventListener("click", () => {
-    navigateTo("profile");
-  });
-
-console.log("NEXORA Frontend initialized successfully.");
+console.log("NEXORA navigation initialized successfully.");
