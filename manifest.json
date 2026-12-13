@@ -1,0 +1,20 @@
+
+{
+  "name": "NEXORA",
+  "short_name": "NEXORA",
+  "description": "Beyond Messaging. Beyond Intelligence.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#08091b",
+  "theme_color": "#08091b",
+  "icons": [
+    {
+      "src": "assets/nexora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
