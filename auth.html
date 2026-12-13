@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Access your NEXORA account.">
+  <title>Account Access | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./auth.css">
+</head>
+
+<body>
+  <main class="auth-container">
+
+    <a href="./index.html" class="auth-brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+
+    <section class="auth-card">
+
+      <div class="auth-heading">
+        <h1 id="authTitle">Welcome Back</h1>
+        <p id="authSubtitle">Enter your NEXORA account details.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="selected" id="loginTab">
+          Login
+        </button>
+        <button type="button" id="signupTab">
+          Create Account
+        </button>
+      </div>
+
+      <form id="authForm">
+
+        <div class="auth-field" id="usernameField">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            placeholder="Enter your username"
+            autocomplete="username"
+            minlength="3"
+            maxlength="24"
+            required
+          >
+        </div>
+
+        <div class="auth-field" id="passwordField">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            minlength="8"
+            required
+          >
+        </div>
+
+        <div id="securitySetup" hidden>
+
+          <h3>Account Security</h3>
+          <p class="security-description">
+            Set up three security questions for account recovery.
+          </p>
+
+          <div class="auth-field">
+            <label for="question1">Security Question 1</label>
+            <select id="question1">
+              <option value="">Choose a question</option>
+              <option>What was the name of your first school?</option>
+              <option>What was your childhood nickname?</option>
+              <option>What was your favourite childhood subject?</option>
+              <option>What was the name of your first pet?</option>
+              <option>What is a memorable childhood place?</option>
+            </select>
+            <input id="answer1" type="password"
+              placeholder="Your private answer">
+          </div>
+
+          <div class="auth-field">
+            <label for="question2">Security Question 2</label>
+            <select id="question2">
+              <option value="">Choose a question</option>
+              <option>What was the name of your first school?</option>
+              <option>What was your childhood nickname?</option>
+              <option>What was your favourite childhood subject?</option>
+              <option>What was the name of your first pet?</option>
+              <option>What is a memorable childhood place?</option>
+            </select>
+            <input id="answer2" type="password"
+              placeholder="Your private answer">
+          </div>
+
+          <div class="auth-field">
+            <label for="question3">Security Question 3</label>
+            <select id="question3">
+              <option value="">Choose a question</option>
+              <option>What was the name of your first school?</option>
+              <option>What was your childhood nickname?</option>
+              <option>What was your favourite childhood subject?</option>
+              <option>What was the name of your first pet?</option>
+              <option>What is a memorable childhood place?</option>
+            </select>
+            <input id="answer3" type="password"
+              placeholder="Your private answer">
+          </div>
+
+          <p class="security-note">
+            Choose three different questions. Keep your answers private.
+          </p>
+        </div>
+
+        <div class="auth-options" id="loginOptions">
+          <label>
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
+
+          <button type="button" id="forgotPassword">
+            Forgot password?
+          </button>
+        </div>
+
+        <button type="submit" class="auth-submit" id="submitButton">
+          Login to NEXORA
+        </button>
+
+        <p id="authMessage" role="status"></p>
+
+      </form>
+
+      <div class="auth-footer">
+        <p>Secure access to your NEXORA digital world.</p>
+        <a href="./index.html">Return to home</a>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="./auth.js"></script>
+</body>
+</html>
