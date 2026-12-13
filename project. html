@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Manage your NEXORA profile and personal information.">
+  <title>Profile | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+
+    <a href="index.html" class="home-link">Home</a>
+  </header>
+
+  <main class="profile-container">
+
+    <section class="profile-heading">
+      <span class="eyebrow">YOUR ACCOUNT</span>
+      <h1>Your Profile</h1>
+      <p>Manage your identity and personal information on NEXORA.</p>
+    </section>
+
+    <section class="profile-card">
+
+      <div class="profile-cover">
+        <span>YOUR NEXORA SPACE</span>
+      </div>
+
+      <div class="profile-main">
+
+        <div class="profile-picture-area">
+          <div class="profile-picture" id="profilePicture">
+            <span id="profileInitial">N</span>
+          </div>
+
+          <label for="profileImageInput" class="change-picture">
+            Change picture
+          </label>
+
+          <input
+            type="file"
+            id="profileImageInput"
+            accept="image/*"
+            hidden
+          >
+        </div>
+
+        <div class="profile-identity">
+          <h2 id="profileName">NEXORA User</h2>
+          <p id="profileUsername">@username</p>
+          <span class="profile-status">NEXORA MEMBER</span>
+        </div>
+
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <div class="profile-details">
+
+        <div class="section-title">
+          <div>
+            <h2>Personal Information</h2>
+            <p>Your profile details.</p>
+          </div>
+
+          <button id="editProfileButton" class="edit-button">
+            Edit Profile
+          </button>
+        </div>
+
+        <form id="profileForm">
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="displayName">Display name</label>
+              <input
+                type="text"
+                id="displayName"
+                placeholder="Enter your display name"
+                maxlength="40"
+                disabled
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                placeholder="Your username"
+                maxlength="20"
+                disabled
+              >
+            </div>
+
+            <div class="form-group full-width">
+              <label for="bio">About you</label>
+              <textarea
+                id="bio"
+                rows="4"
+                maxlength="160"
+                placeholder="Tell people a little about yourself..."
+                disabled
+              ></textarea>
+              <small>Maximum 160 characters.</small>
+            </div>
+
+          </div>
+
+          <div class="form-actions" id="formActions" hidden>
+            <button type="button" id="cancelEditButton" class="cancel-button">
+              Cancel
+            </button>
+
+            <button type="submit" class="save-button">
+              Save Changes
+            </button>
+          </div>
+
+        </form>
+
+        <p class="profile-message" id="profileMessage" role="status"></p>
+
+      </div>
+
+    </section>
+
+    <section class="profile-features">
+
+      <h2>Account Dashboard</h2>
+
+      <div class="feature-grid">
+
+        <a href="messages.html" class="feature-card">
+          <span class="feature-icon">💬</span>
+          <div>
+            <h3>Messages</h3>
+            <p>Open your conversations.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <a href="stories.html" class="feature-card">
+          <span class="feature-icon">◉</span>
+          <div>
+            <h3>Stories</h3>
+            <p>Explore story previews.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <a href="discover.html" class="feature-card">
+          <span class="feature-icon">🌐</span>
+          <div>
+            <h3>Discover</h3>
+            <p>Explore the community.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <a href="auth.html" class="feature-card">
+          <span class="feature-icon">🔐</span>
+          <div>
+            <h3>Account Access</h3>
+            <p>Open the login and signup page.</p>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © 2026 NEXORA. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script src="profile.js"></script>
+</body>
+</html>
