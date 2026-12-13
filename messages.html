@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Connect and communicate on NEXORA.">
+  <title>Messages | NEXORA</title>
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+    <button class="new-chat" id="newChatButton">+ New Chat</button>
+  </header>
+
+  <main class="messages-layout">
+
+    <section class="conversation-panel">
+      <div class="heading">
+        <h1>Messages</h1>
+        <p>Your conversations, all in one place.</p>
+      </div>
+
+      <input
+        type="search"
+        id="searchChats"
+        class="search"
+        placeholder="Search conversations..."
+      >
+
+      <div class="chat-list" id="chatList">
+        <button class="chat-item active" data-name="NEXORA Team">
+          <div class="avatar">N</div>
+          <div class="chat-details">
+            <strong>NEXORA Team</strong>
+            <span>Welcome to NEXORA!</span>
+          </div>
+          <small>Now</small>
+        </button>
+
+        <button class="chat-item" data-name="Personal Notes">
+          <div class="avatar purple">P</div>
+          <div class="chat-details">
+            <strong>Personal Notes</strong>
+            <span>Your private space.</span>
+          </div>
+          <small>Today</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="conversation-view">
+      <div class="conversation-header">
+        <div class="avatar" id="activeAvatar">N</div>
+        <div>
+          <strong id="activeChatName">NEXORA Team</strong>
+          <span>Conversation preview</span>
+        </div>
+      </div>
+
+      <div class="message-area" id="messageArea">
+        <div class="welcome-message">
+          <div class="large-logo">N</div>
+          <h2>Welcome to NEXORA Messages</h2>
+          <p>Your conversations will appear here.</p>
+        </div>
+      </div>
+
+      <form class="message-form" id="messageForm">
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Write a message..."
+          autocomplete="off"
+          maxlength="2000"
+          required
+        >
+        <button type="submit">Send</button>
+      </form>
+
+      <p class="demo-notice">
+        Frontend preview — messages are not sent or saved to an account yet.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="messages.js"></script>
+</body>
+</html>
