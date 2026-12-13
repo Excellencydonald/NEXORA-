@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050817">
+  <meta name="description" content="NEXORA AI — Your intelligent AI assistant.">
+  <title>NEXORA AI</title>
+  <link rel="icon" href="assets/nexora-icon.png">
+  <link rel="stylesheet" href="ai.css">
+</head>
+<body>
+
+  <header class="ai-header">
+    <a href="index.html" class="brand">
+      <img src="assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA <strong>AI</strong></span>
+    </a>
+
+    <a href="index.html" class="home-link">Dashboard</a>
+  </header>
+
+  <main class="ai-layout">
+
+    <aside class="ai-sidebar">
+      <button id="newChatButton" class="new-chat-button">
+        + New Chat
+      </button>
+
+      <h3>YOUR CHATS</h3>
+
+      <div id="chatHistory" class="chat-history">
+        <p class="history-empty">Your conversations will appear here.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="profile.html">My Profile</a>
+        <a href="messages.html">Messages</a>
+      </div>
+    </aside>
+
+    <section class="ai-main">
+
+      <div class="welcome-section" id="welcomeSection">
+        <div class="ai-logo">
+          <img src="assets/nexora-icon.png" alt="">
+        </div>
+
+        <h1>Meet NEXORA AI</h1>
+        <p>Your intelligent space for ideas, learning and creativity.</p>
+
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Explain how artificial intelligence works.">
+            <span>✦</span>
+            <strong>Learn something</strong>
+            <small>Explore new ideas and concepts.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Help me brainstorm a creative project.">
+            <span>✧</span>
+            <strong>Get creative</strong>
+            <small>Discover new possibilities.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Help me write a professional introduction.">
+            <span>✎</span>
+            <strong>Write something</strong>
+            <small>Turn your ideas into words.</small>
+          </button>
+
+          <button class="suggestion" data-prompt="Teach me a useful programming concept.">
+            <span>⌘</span>
+            <strong>Explore technology</strong>
+            <small>Learn about programming and tech.</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite" hidden>
+      </div>
+
+      <div class="composer-area">
+        <form id="aiForm" class="ai-composer">
+          <textarea
+            id="aiInput"
+            placeholder="Message NEXORA AI..."
+            rows="1"
+            maxlength="8000"
+            required
+          ></textarea>
+
+          <div class="composer-bottom">
+            <span>AI assistant</span>
+            <button type="submit" id="sendButton" aria-label="Send message">
+              ↑
+            </button>
+          </div>
+        </form>
+
+        <p class="composer-note">
+          NEXORA AI responses will be connected through the backend.
+        </p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="ai.js"></script>
+</body>
+</html>
