@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Share moments and explore stories on NEXORA.">
+  <title>Stories | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="stories.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+
+    <a href="index.html" class="home-link">Home</a>
+  </header>
+
+  <main class="stories-container">
+
+    <section class="stories-heading">
+      <span class="eyebrow">YOUR MOMENTS</span>
+      <h1>NEXORA Stories</h1>
+      <p>Share moments. Discover stories. Stay connected.</p>
+    </section>
+
+    <section class="create-story-section">
+      <div>
+        <h2>Create Your Story</h2>
+        <p>Share a photo, video or text update.</p>
+      </div>
+
+      <div class="create-options">
+        <button class="create-button" id="photoStoryButton">
+          <span>📷</span>
+          Photo
+        </button>
+
+        <button class="create-button" id="videoStoryButton">
+          <span>🎬</span>
+          Video
+        </button>
+
+        <button class="create-button" id="textStoryButton">
+          <span>✍️</span>
+          Text
+        </button>
+      </div>
+
+      <input
+        type="file"
+        id="photoInput"
+        accept="image/*"
+        hidden
+      >
+
+      <input
+        type="file"
+        id="videoInput"
+        accept="video/*"
+        hidden
+      >
+    </section>
+
+    <section class="stories-section">
+      <div class="section-heading">
+        <div>
+          <h2>Recent Stories</h2>
+          <p>Stories from the NEXORA community.</p>
+        </div>
+      </div>
+
+      <div class="stories-grid" id="storiesGrid">
+
+        <button class="story-card" data-story="Welcome to NEXORA!">
+          <div class="story-background story-one">
+            <span class="story-avatar">N</span>
+            <span class="story-preview">Welcome to NEXORA!</span>
+          </div>
+          <strong>NEXORA Team</strong>
+        </button>
+
+        <button class="story-card" data-story="Explore new possibilities.">
+          <div class="story-background story-two">
+            <span class="story-avatar">JD</span>
+            <span class="story-preview">Explore new possibilities.</span>
+          </div>
+          <strong>Jordan Davis</strong>
+        </button>
+
+        <button class="story-card" data-story="Creativity starts with ideas.">
+          <div class="story-background story-three">
+            <span class="story-avatar">AM</span>
+            <span class="story-preview">Creativity starts with ideas.</span>
+          </div>
+          <strong>Alex Morgan</strong>
+        </button>
+
+        <button class="story-card" data-story="Discover something new today.">
+          <div class="story-background story-four">
+            <span class="story-avatar">TS</span>
+            <span class="story-preview">Discover something new today.</span>
+          </div>
+          <strong>Taylor Smith</strong>
+        </button>
+
+      </div>
+    </section>
+
+    <div class="story-viewer" id="storyViewer" hidden>
+      <button class="close-viewer" id="closeViewer" aria-label="Close story">
+        ×
+      </button>
+
+      <div class="viewer-content">
+        <p id="viewerText"></p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 NEXORA. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script src="stories.js"></script>
+</body>
+</html>
