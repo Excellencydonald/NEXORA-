@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091b">
+  <meta name="description" content="Discover people, communities and trending content on NEXORA.">
+  <title>Discover | NEXORA</title>
+
+  <link rel="icon" href="./assets/nexora-icon.png">
+  <link rel="stylesheet" href="discover.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <img src="./assets/nexora-icon.png" alt="NEXORA">
+      <span>NEXORA</span>
+    </a>
+
+    <a href="index.html" class="home-link">Home</a>
+  </header>
+
+  <main class="discover-container">
+
+    <section class="hero">
+      <span class="eyebrow">EXPLORE NEXORA</span>
+      <h1>Discover Something New.</h1>
+      <p>
+        Explore people, communities and ideas.
+        Find your next connection.
+      </p>
+
+      <input
+        type="search"
+        id="discoverSearch"
+        placeholder="Search people, communities and topics..."
+        aria-label="Search Discover"
+      >
+    </section>
+
+    <nav class="discover-tabs" aria-label="Discover categories">
+      <button class="tab active" data-category="all">For You</button>
+      <button class="tab" data-category="people">People</button>
+      <button class="tab" data-category="communities">Communities</button>
+      <button class="tab" data-category="trending">Trending</button>
+    </nav>
+
+    <section class="section">
+      <div class="section-heading">
+        <div>
+          <h2>Explore</h2>
+          <p>Discover what's happening around NEXORA.</p>
+        </div>
+      </div>
+
+      <div class="discover-grid" id="discoverGrid">
+
+        <article class="discover-card" data-category="people">
+          <div class="card-banner blue-banner">
+            <span class="profile-avatar">JD</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">PERSON</span>
+            <h3>Jordan Davis</h3>
+            <p>Technology enthusiast and creative thinker.</p>
+            <button class="follow-button">Follow</button>
+          </div>
+        </article>
+
+        <article class="discover-card" data-category="people">
+          <div class="card-banner purple-banner">
+            <span class="profile-avatar">AM</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">PERSON</span>
+            <h3>Alex Morgan</h3>
+            <p>Designer exploring creativity and innovation.</p>
+            <button class="follow-button">Follow</button>
+          </div>
+        </article>
+
+        <article class="discover-card" data-category="communities">
+          <div class="card-banner cyan-banner">
+            <span class="community-icon">💻</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">COMMUNITY</span>
+            <h3>Tech Community</h3>
+            <p>A place for developers and technology lovers.</p>
+            <button class="follow-button">Join Community</button>
+          </div>
+        </article>
+
+        <article class="discover-card" data-category="communities">
+          <div class="card-banner orange-banner">
+            <span class="community-icon">🎨</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">COMMUNITY</span>
+            <h3>Creative Space</h3>
+            <p>Share ideas, designs and creative projects.</p>
+            <button class="follow-button">Join Community</button>
+          </div>
+        </article>
+
+        <article class="discover-card" data-category="trending">
+          <div class="card-banner pink-banner">
+            <span class="community-icon">🔥</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">TRENDING TOPIC</span>
+            <h3>Artificial Intelligence</h3>
+            <p>Explore discussions about the future of AI.</p>
+            <button class="explore-button">Explore Topic</button>
+          </div>
+        </article>
+
+        <article class="discover-card" data-category="trending">
+          <div class="card-banner green-banner">
+            <span class="community-icon">🌍</span>
+          </div>
+          <div class="card-content">
+            <span class="category-label">TRENDING TOPIC</span>
+            <h3>Digital Innovation</h3>
+            <p>Discover ideas changing the digital world.</p>
+            <button class="explore-button">Explore Topic</button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-message" id="emptyMessage" hidden>
+        No matching discoveries found.
+      </p>
+    </section>
+
+    <footer>
+      © 2026 NEXORA. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script src="discover.js"></script>
+</body>
+</html>
