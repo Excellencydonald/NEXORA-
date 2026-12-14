@@ -16,8 +16,10 @@ const loginOptions = document.getElementById("loginOptions");
 const submitButton = document.getElementById("submitButton");
 const authMessage = document.getElementById("authMessage");
 const forgotPassword = document.getElementById("forgotPassword");
+const remember = document.getElementById("remember");
 
 let currentMode = "login";
+let submitting = false;
 
 function showMessage(message, type = "info") {
   authMessage.textContent = message;
@@ -63,30 +65,18 @@ function setMode(mode) {
   });
 
   authForm.dataset.mode = mode;
-
   showMessage("");
 }
 
-loginTab.addEventListener("click", () => {
-  setMode("login");
-});
-
-signupTab.addEventListener("click", () => {
-  setMode("signup");
-});
+loginTab.addEventListener("click", () => setMode("login"));
+signupTab.addEventListener("click", () => setMode("signup"));
 
 function validateCredentials() {
   const usernameValue = username.value.trim();
   const passwordValue = password.value;
 
-  if (usernameValue.length < 3) {
-    showMessage("Username must contain at least 3 characters.", "error");
-    username.focus();
-    return false;
-  }
-
-  if (usernameValue.length > 24) {
-    showMessage("Username cannot exceed 24 characters.", "error");
+  if (usernameValue.length < 3 || usernameValue.length > 24) {
+    showMessage("Username must contain 3–24 characters.", "error");
     username.focus();
     return false;
   }
@@ -100,14 +90,8 @@ function validateCredentials() {
     return false;
   }
 
-  if (passwordValue.length < 8) {
-    showMessage("Password must contain at least 8 characters.", "error");
-    password.focus();
-    return false;
-  }
-
-  if (passwordValue.length > 128) {
-    showMessage("Password is too long.", "error");
+  if (passwordValue.length < 8 || passwordValue.length > 128) {
+    showMessage("Password must contain 8–128 characters.", "error");
     password.focus();
     return false;
   }
@@ -115,71 +99,112 @@ function validateCredentials() {
   return true;
 }
 
-function validateSecurityQuestions() {
-  const questions = [
-    document.getElementById("question1"),
-    document.getElementById("question2"),
-    document.getElementById("question3")
-  ];
+function getSecurityQuestions() {
+  const questions = [1, 2, 3].map(number => ({
+    question: document.getElementById(`question${number}`).value,
+    answer: document.getElementById(`answer${number}`).value.trim()
+  }));
 
-  const answers = [
-    document.getElementById("answer1"),
-    document.getElementById("answer2"),
-    document.getElementById("answer3")
-  ];
-
-  if (questions.some(field => !field) ||
-      answers.some(field => !field)) {
-    showMessage("Security question fields are missing.", "error");
-    return false;
-  }
-
-  const selectedQuestions = questions.map(field => field.value);
-
-  if (selectedQuestions.some(value => !value)) {
-    showMessage("Please select all three security questions.", "error");
-    return false;
-  }
-
-  if (new Set(selectedQuestions).size !== 3) {
-    showMessage("Please choose three different questions.", "error");
-    return false;
-  }
-
-  if (answers.some(field => field.value.trim().length < 3)) {
+  if (questions.some(item => !item.question || item.answer.length < 3)) {
     showMessage(
-      "Each security answer must contain at least 3 characters.",
+      "Choose three questions and enter answers of at least 3 characters.",
       "error"
     );
-    return false;
+    return null;
   }
 
-  return true;
+  if (new Set(questions.map(item => item.question)).size !== 3) {
+    showMessage("Please choose three different questions.", "error");
+    return null;
+  }
+
+  return questions;
 }
 
-authForm.addEventListener("submit", event => {
+function saveSession(data) {
+  const storage = remember.checked ? localStorage : sessionStorage;
+
+  localStorage.removeItem("nexora_token");
+  sessionStorage.removeItem("nexora_token");
+  localStorage.removeItem("nexora_user");
+  sessionStorage.removeItem("nexora_user");
+
+  storage.setItem("nexora_token", data.token);
+  storage.setItem("nexora_user", JSON.stringify(data.user));
+}
+
+async function submitAuth(event) {
   event.preventDefault();
+
+  if (submitting) return;
 
   showMessage("");
 
   if (!validateCredentials()) return;
 
-  if (currentMode === "signup" && !validateSecurityQuestions()) {
-    return;
+  const isSignup = currentMode === "signup";
+  const securityQuestions = isSignup ? getSecurityQuestions() : null;
+
+  if (isSignup && !securityQuestions) return;
+
+  const payload = {
+    username: username.value.trim(),
+    password: password.value
+  };
+
+  if (isSignup) {
+    payload.securityQuestions = securityQuestions;
   }
 
-  if (currentMode === "signup") {
+  submitting = true;
+  submitButton.disabled = true;
+  submitButton.textContent = "Please wait...";
+
+  try {
+    const response = await fetch(
+      isSignup ? "/api/auth/register" : "/api/auth/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Authentication failed.");
+    }
+
+    saveSession(data);
+
     showMessage(
-      "Your details passed validation. Account creation will be available after backend connection.",
+      isSignup ? "Account created successfully!" : "Login successful!",
       "success"
     );
-  } else {
+
+    window.location.href = "./index.html";
+
+  } catch (error) {
     showMessage(
-      "Your details passed validation. Login will be available after backend connection.",
-      "success"
+      error.message || "Unable to connect. Please try again.",
+      "error"
     );
+  } finally {
+    submitting = false;
+    submitButton.disabled = false;
+
+    if (currentMode === "signup") {
+      submitButton.textContent = "Create NEXORA Account";
+    } else {
+      submitButton.textContent = "Login to NEXORA";
+    }
   }
-});
+}
+
+authForm.addEventListener("submit", submitAuth);
 
 forgotPassword.addEventListener("click", () => {
   window.location.href = "./recovery.html";
@@ -187,4 +212,4 @@ forgotPassword.addEventListener("click", () => {
 
 setMode("login");
 
-console.log("NEXORA authentication validation initialized.");
+console.log("NEXORA authentication connected.");
