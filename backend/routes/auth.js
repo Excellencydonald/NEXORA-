@@ -2,26 +2,47 @@
 const express = require("express");
 const router = express.Router();
 
-const { query } = require("../config/database");
+const { getDatabase } = require("../config/database");
 const { hashPassword, verifyPassword } = require("../utils/password");
-const { normalizeUsername } = require("../utils/normalize");
+const { normalizeUsername, normalizeAnswer } = require("../utils/normalize");
 const { createToken } = require("../utils/tokens");
 const validate = require("../middleware/validate");
 const { signupSchema, loginSchema } = require("../validators/auth");
 
 router.post("/register", validate(signupSchema), async (req, res, next) => {
+  const database = getDatabase();
+  const client = await database.connect();
+
   try {
     const username = normalizeUsername(req.body.username);
     const passwordHash = await hashPassword(req.body.password);
 
-    const result = await query(
-      `INSERT INTO users (username, password_hash)
+    await client.query("BEGIN");
+
+    const result = await client.query(
+      `INSERT INTO public.users (username, password_hash)
        VALUES ($1, $2)
        RETURNING id, username, created_at`,
       [username, passwordHash]
     );
 
     const user = result.rows[0];
+
+    for (const item of req.body.securityQuestions) {
+      const answerHash = await hashPassword(
+        normalizeAnswer(item.answer)
+      );
+
+      await client.query(
+        `INSERT INTO public.recovery_questions
+         (user_id, question_key, answer_hash)
+         VALUES ($1, $2, $3)`,
+        [user.id, item.question, answerHash]
+      );
+    }
+
+    await client.query("COMMIT");
+
     const token = createToken(user);
 
     res.status(201).json({
@@ -31,6 +52,8 @@ router.post("/register", validate(signupSchema), async (req, res, next) => {
       token
     });
   } catch (error) {
+    await client.query("ROLLBACK");
+
     if (error.code === "23505") {
       return res.status(409).json({
         success: false,
@@ -39,6 +62,8 @@ router.post("/register", validate(signupSchema), async (req, res, next) => {
     }
 
     next(error);
+  } finally {
+    client.release();
   }
 });
 
@@ -46,9 +71,9 @@ router.post("/login", validate(loginSchema), async (req, res, next) => {
   try {
     const username = normalizeUsername(req.body.username);
 
-    const result = await query(
+    const result = await getDatabase().query(
       `SELECT id, username, password_hash
-       FROM users
+       FROM public.users
        WHERE username = $1`,
       [username]
     );
